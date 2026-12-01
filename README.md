@@ -4,13 +4,13 @@
 
 Run the commands your project already uses. Import the results into a browser workspace, add playtest notes and screenshots, then compare builds and send a Markdown handoff.
 
-[Download a release](https://github.com/samehmp4/studio-fieldkit/releases) · [Usage guide](projects/release-desk/USAGE.md) · [Changelog](projects/release-desk/CHANGELOG.md) · [Project catalog](CATALOG.md)
+[Latest release](https://github.com/samehmp4/studio-fieldkit/releases/latest) · [Usage guide](projects/release-desk/USAGE.md) · [Changelog](projects/release-desk/CHANGELOG.md) · [Project catalog](CATALOG.md)
 
 ![Release Desk showing an Orbit Workbench build with automated test results and a manual playtest](docs/release-desk.webp)
 
 ## Quickstart
 
-Use Node.js 22 or newer. From the repository root, start the workspace.
+Use Node.js 22 or newer. On the [latest release](https://github.com/samehmp4/studio-fieldkit/releases/latest), download and unzip the `studio-fieldkit` ZIP. You can also clone the repository. Open the extracted or cloned folder in a terminal and start the workspace.
 
 ```sh
 node projects/release-desk/cli.mjs serve
@@ -26,7 +26,11 @@ node projects/release-desk/cli.mjs run \
 
 Select **Import verification** in the browser and open `orbit-1.0.0.run.json`. Release Desk shows which checks passed and whether the build is ready for review. Use **Add check** for a manual playtest and **Export handoff** to share the findings.
 
-## Run a real release review
+## Install the command
+
+The release also includes a standalone `release-desk` ZIP and an npm `.tgz`. Follow the [installation instructions](projects/release-desk/USAGE.md#distribute-the-app) to install the tarball locally and use `release-desk serve` and `release-desk run` from your terminal.
+
+## Run a release review
 
 | Step | What Release Desk does |
 | --- | --- |
