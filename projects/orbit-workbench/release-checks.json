@@ -1,0 +1,23 @@
+{
+  "project": "Orbit Workbench",
+  "platform": "Web",
+  "checks": [
+    {
+      "id": "workflow-tests",
+      "title": "Orbit workflow tests",
+      "command": ["node", "--test"]
+    },
+    {
+      "id": "entrypoint",
+      "title": "Workbench entry point syntax",
+      "command": ["node", "--check", "workbench.mjs"],
+      "timeoutSeconds": 30
+    },
+    {
+      "id": "arcade-syntax",
+      "title": "Arcade module syntax",
+      "command": ["node", "--check", "arcade.mjs"],
+      "timeoutSeconds": 30
+    }
+  ]
+}

@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE = ("orbit-workbench", "release-desk", "playtest-trace")
-SOURCE_FILES = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".txt"}
+SOURCE_FILES = {".css", ".html", ".js", ".json", ".md", ".mjs", ".py", ".txt", ".webp"}
 
 
 def selected_files(directory):

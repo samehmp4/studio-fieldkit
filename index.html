@@ -3,29 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./fieldkit.css">
-<title>Studio Fieldkit</title>
+<title>Release Desk · Studio Fieldkit</title>
 </head>
 <body>
 <main>
-  <header>
-    <p class="byline">Sameh Khuram</p>
-    <h1>Studio Fieldkit</h1>
-    <p>I make games and build the tools I wish I had on the last project.</p>
-    <a href="https://github.com/samehmp4/studio-fieldkit">Browse all 20 projects on GitHub ↗</a>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="byline">Studio Fieldkit</p>
+      <h1>Release Desk</h1>
+      <p>Run project checks. Review the build with playtest notes and evidence. Hand off what changed.</p>
+      <div class="hero-links">
+        <a class="action" href="./projects/release-desk/">Open Release Desk</a>
+        <a href="https://github.com/samehmp4/studio-fieldkit/releases/latest">Download a release ↗</a>
+      </div>
+    </div>
+    <img src="./docs/release-desk.webp" alt="The Release Desk review showing an Orbit Workbench build, its release gate, and the results of automated checks and a manual playtest." width="1440" height="1060">
   </header>
-  <section aria-labelledby="try">
-    <h2 id="try">Try the browser apps</h2>
+  <section aria-labelledby="workflow">
+    <h2 id="workflow">One review from checks to handoff</h2>
     <ul class="apps">
-      <li><a href="./projects/orbit-workbench/"><strong>Orbit Workbench</strong><span>Play an arcade room, review a staff case, or run a campaign.</span></a></li>
-      <li><a href="./projects/release-desk/"><strong>Release Desk</strong><span>Review a build, compare results, and hand off evidence.</span></a></li>
-      <li><a href="./projects/playtest-trace/"><strong>Playtest Trace</strong><span>Record keyboard and touch input for a QA report.</span></a></li>
-      <li><a href="./projects/camera-keyframe-studio/"><strong>Camera Keyframe Studio</strong><span>Shape, preview, and export a camera move.</span></a></li>
-      <li><a href="./projects/coverage-clock/"><strong>Coverage Clock</strong><span>Find a shared working window across time zones.</span></a></li>
-      <li><a href="./projects/trace-replay/"><strong>Trace Replay</strong><span>Scrub through a playtest recording and inspect the inputs.</span></a></li>
+      <li><a href="./projects/release-desk/"><strong>Review a build</strong><span>Combine verification runs, test notes, and screenshots.</span></a></li>
+      <li><a href="./projects/playtest-trace/"><strong>Record a playtest</strong><span>Capture keyboard and touch input with timestamps.</span></a></li>
+      <li><a href="./projects/trace-replay/"><strong>Inspect recorded inputs</strong><span>Scrub a recording and see the key or pointer state.</span></a></li>
     </ul>
+    <p class="project-links"><a href="./projects/orbit-workbench/">Try Orbit Workbench</a> <a href="https://github.com/samehmp4/studio-fieldkit/blob/main/CATALOG.md">Browse the project catalog ↗</a></p>
   </section>
 </main>
 </body>

@@ -1,59 +1,45 @@
-# Studio Fieldkit
+# Release Desk
 
-A collection of 20 small projects for making and testing games. Try a browser app, run a command-line tool against its example, or adapt the workflow to your own project.
+**Automated checks and hands-on playtests in one release review.**
 
-## Try the browser apps
+Run the commands your project already uses. Import the results into a browser workspace, add playtest notes and screenshots, then compare builds and send a Markdown handoff.
 
-Start a server from this directory with Python 3, then open <http://127.0.0.1:8000/>.
+[Download a release](https://github.com/samehmp4/studio-fieldkit/releases) · [Usage guide](projects/release-desk/USAGE.md) · [Changelog](projects/release-desk/CHANGELOG.md) · [Project catalog](CATALOG.md)
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+![Release Desk showing an Orbit Workbench build with automated test results and a manual playtest](docs/release-desk.webp)
 
-The included examples use fictional projects and records. The browser tools read local files or save their own state in the browser where applicable. The project guides describe what each one stores and exports.
+## Quickstart
 
-## Featured projects
-
-| Project | What to try |
-| --- | --- |
-| [Orbit Workbench](projects/orbit-workbench/) | Play procedural arcade rooms, then walk a staff case or a campaign draft through review. |
-| [Release Desk](projects/release-desk/) | Copy a build's checklist, attach evidence, compare results, and export the release handoff. |
-| [Playtest Trace](projects/playtest-trace/) | Record a short sequence of directional controls and touch inputs and export the timeline. |
-| [Camera Keyframe Studio](projects/camera-keyframe-studio/) | Block a camera move across a 2D harbor, scrub the shot, and export the keyframes. |
-| [Coverage Clock](projects/coverage-clock/) | Find a handoff window across time zones, including overnight shifts and daylight-saving transitions. |
-
-## More projects
-
-| Project | What it does |
-| --- | --- |
-| [Build Inventory](projects/build-inventory/) | Fingerprints staged files and shows what changed between builds. |
-| [Dialogue Graph Checker](projects/dialogue-graph-checker/) | Finds broken choices, unreachable branches, and routes with no ending. |
-| [Economy Progression Lab](projects/economy-progression-lab/) | Simulates earnings and the timing of upgrades over a series of sessions. |
-| [Funnel Check](projects/funnel-check/) | Measures drop-off across a sequence of playtest events. |
-| [Grid Route Planner](projects/grid-route-planner/) | Compares walking routes using tile costs and obstacles. |
-| [Handoff Notes](projects/handoff-notes/) | Compiles a structured shift log into a Markdown handoff. |
-| [Localization Review](projects/localization-review/) | Finds missing strings and broken placeholders in translated catalogs. |
-| [Loot Table Lab](projects/loot-table-lab/) | Compares simulated rare-drop odds against an exact long-run calculation. |
-| [Playtest Planner](projects/playtest-planner/) | Selects the highest-value scenarios that fit a playtest time budget. |
-| [Release Order](projects/release-order/) | Schedules tasks in parallel waves and identifies dependency cycles. |
-| [Save Schema Review](projects/save-schema-review/) | Finds schema changes that would reject previously accepted saves. |
-| [Scene Budget](projects/scene-budget/) | Compares scene totals with device limits and finds the biggest zones. |
-| [Sprite Atlas Packer](projects/sprite-atlas-packer/) | Packs rectangles with configurable padding and exports frame coordinates. |
-| [Trace Replay](projects/trace-replay/) | Plays back a Playtest Trace file and shows input state at a chosen timestamp. |
-| [Triage Clusters](projects/triage-clusters/) | Groups similar bug reports to help reviewers spot likely duplicates. |
-
-Every command-line project has an example and its own usage guide. The Node.js tools use Node.js 22 or newer. The Python tools use the standard library.
-
-## Check and package a release
+Use Node.js 22 or newer. From the repository root, start the workspace.
 
 ```sh
-node --test
-for folder in projects/*; do
-  if test -f "$folder/test_tool.py"; then
-    (cd "$folder" && python3 -B -m unittest -q) || exit 1
-  fi
-done
-python3 scripts/package.py 1.0.0 ../fieldkit-release
+node projects/release-desk/cli.mjs serve
 ```
 
-The packager creates the collection plus standalone archives for Orbit Workbench, Release Desk, and Playtest Trace. Each archive contains its own instructions and has an entry in `SHA256SUMS.txt`.
+Open <http://127.0.0.1:8090/>. In a second terminal, verify the Orbit Workbench project with its checked-in configuration.
+
+```sh
+node projects/release-desk/cli.mjs run \
+  --config projects/orbit-workbench/release-checks.json \
+  --build orbit-1.0.0 --out orbit-1.0.0.run.json
+```
+
+Select **Import verification** in the browser and open `orbit-1.0.0.run.json`. Release Desk shows which checks passed and whether the build is ready for review. Use **Add check** for a manual playtest and **Export handoff** to share the findings.
+
+## Run a real release review
+
+| Step | What Release Desk does |
+| --- | --- |
+| Run | Executes the commands in your project's check configuration and records each outcome and duration. |
+| Review | Combines the automated outcomes with manual checks, screenshots, and Playtest Trace evidence. |
+| Retest | Updates the matching build by check ID and keeps the reviewer's notes and attachments. |
+| Compare | Highlights regressions and recoveries against a previous build. |
+| Hand off | Exports a Markdown summary or a JSON review packet with attachments. |
+
+The runner can run on a developer's machine or in a CI job. The browser workspace keeps its data locally. Use **Back up workspace** to export the data before switching devices or clearing your browser.
+
+## More in Studio Fieldkit
+
+[Orbit Workbench](projects/orbit-workbench/) is the working project used in the quickstart. [Playtest Trace](projects/playtest-trace/) captures input timing for a bug report, and [Trace Replay](projects/trace-replay/) plays those files back. The [catalog](CATALOG.md) indexes the rest of the collection by project.
+
+[Build and verify a release](RELEASING.md)

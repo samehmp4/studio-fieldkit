@@ -67,6 +67,7 @@ h3 { font-size: 1rem; }
 .sidebar-header h2 { font-size: .98rem; }
 .sidebar button { background: transparent; color: var(--sidebar-text); border-color: var(--sidebar-border); }
 .sidebar button:hover:not(:disabled) { background: #223949; border-color: #507585; }
+.sidebar .import-verification { border-color: #518d96; color: #d5fcf4; }
 .sidebar .new-review { min-height: 2.1rem; }
 .review-list { list-style: none; padding: .15rem .25rem; display: grid; gap: .4rem; min-height: 0; overflow-y: auto; }
 .review-list button {
@@ -132,6 +133,9 @@ main { width: min(100%, 91rem); margin: 0 auto; padding: clamp(1rem, 3vw, 2.25re
 .fields .result-row select { width: 10rem; }
 label.checkbox { display: flex; align-items: center; gap: .4rem; min-height: 2.35rem; font-weight: 520; }
 .fields .actions { margin-top: .25rem; }
+.verification { display: grid; gap: .3rem; padding: .65rem .75rem; margin-bottom: .75rem; background: #edf6f7; border: 1px solid #c6dde1; border-radius: .45rem; }
+.verification p { font-size: .84rem; }
+.verification .chip { margin-right: .26rem; }
 .draft { color: #765016; font-size: .83rem; }
 .evidence { margin-top: .9rem; padding-top: .85rem; border-top: 1px solid var(--border); }
 .evidence > header { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; justify-content: space-between; }

@@ -1,0 +1,16 @@
+{
+  "name": "studio-fieldkit-release-desk",
+  "version": "1.1.0",
+  "description": "Local release reviews that combine project test runs and playtest evidence.",
+  "type": "module",
+  "bin": { "release-desk": "./cli.mjs" },
+  "files": ["*.mjs", "index.html", "styles.css", "USAGE.md", "CHANGELOG.md", "examples/"],
+  "engines": { "node": ">=22.0.0" },
+  "scripts": { "test": "node --test" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samehmp4/studio-fieldkit.git",
+    "directory": "projects/release-desk"
+  },
+  "license": "UNLICENSED"
+}

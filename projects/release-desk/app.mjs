@@ -1,9 +1,10 @@
 import {
   checkDetails, compare, createCheck, createReview, ensureCapacity, evidenceFromFile,
-  gateLabels, handoff, importReviews, maxAttachments, maxChecks, maxPacketBytes, packet,
+  gateLabels, handoff, importReviews, maxAttachments, maxChecks, maxPacketBytes, mergeRun, packet,
   readPacket, reviewDetails, seedWorkspace, statusLabels, summarize, templates,
 } from './model.mjs';
 import { loadWorkspace, openWorkspace, saveWorkspace } from './storage.mjs';
+import { maxRunBytes, readRun } from './verification.mjs';
 
 const $ = id => document.getElementById(id);
 const view = $('view');
@@ -13,6 +14,7 @@ const reviewForm = $('review-form');
 const reviewDialog = $('review-dialog');
 const checkDialog = $('check-dialog');
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+const runDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const resultOrder = ['pass', 'fail', 'blocked', 'pending'];
 
 let db;
@@ -182,7 +184,7 @@ function checklist(review, visible) {
     </div>
     ${visible.length ? `<ul class="check-list">${visible.map(check => `
       <li><button type="button" class="check-row" data-check="${check.id}"${check.id === checkId ? ' aria-current="true"' : ''}>
-        <span>${escape(check.title)}${check.required ? '<small>Required</small>' : ''}</span>
+        <span>${escape(check.title)}${check.automated || check.required ? `<small>${[check.automated && 'Automated', check.required && 'Required'].filter(Boolean).join(' · ')}</small>` : ''}</span>
         ${chip(check.status, statusLabels[check.status])}
       </button></li>`).join('')}</ul>` : `<p class="empty">${review.checks.length ? 'No checks match this filter.' : 'Add a check to start testing this build.'}</p>`}
   </section>`;
@@ -205,23 +207,35 @@ function attachmentList(check) {
   </section>`;
 }
 
+function verificationDetails(check) {
+  if (!check.automated) return '';
+  const receipt = check.verification;
+  return `<aside class="verification" aria-label="Automated verification">
+    <h3>${escape(check.title)}</h3>
+    ${receipt ? `<p>${chip(receipt.result, statusLabels[receipt.result])} <span>${escape(receipt.reason)}</span></p>
+    <p class="muted">${escape(runDate.format(receipt.capturedAt))} · ${(receipt.durationMs / 1000).toFixed(2)} s</p>`
+    : '<p class="muted">Import a verification run for this build to record the result.</p>'}
+  </aside>`;
+}
+
 function checkEditor(check) {
   return `<section class="panel check-detail" aria-labelledby="detail-title">
     <h2 id="detail-title" tabindex="-1">Check details</h2>
+    ${verificationDetails(check)}
     <form class="fields" id="result-form">
-      <label>Check name<input name="title" value="${escape(check.title)}" required maxlength="100"></label>
+      ${check.automated ? '' : `<label>Check name<input name="title" value="${escape(check.title)}" required maxlength="100"></label>
       <div class="result-row">
         <div class="result-field">
           <label for="check-result">Result</label><select name="status" id="check-result">${Object.entries(statusLabels).map(([key, label]) =>
             `<option value="${key}"${key === check.status ? ' selected' : ''}>${label}</option>`).join('')}</select>
         </div>
         <label class="checkbox"><input type="checkbox" name="required"${check.required ? ' checked' : ''}> Required for the release gate</label>
-      </div>
+      </div>`}
       <label>Expected result<textarea name="steps" rows="2" maxlength="3000">${escape(check.steps)}</textarea></label>
       <label>Observation and reproduction steps<textarea name="notes" rows="4" maxlength="3000" placeholder="What happened, on which device, and how to reproduce it?">${escape(check.notes)}</textarea></label>
       <p id="edit-state" class="draft" hidden>Unsaved changes</p>
       <div class="actions">
-        <button type="submit" class="primary">Save result</button>
+        <button type="submit" class="primary">${check.automated ? 'Save notes' : 'Save result'}</button>
         <button type="button" class="danger" data-action="remove-check">Remove check</button>
       </div>
     </form>
@@ -369,6 +383,10 @@ $('new-check-form').addEventListener('submit', async event => {
 
 function resultFromForm(form = $('result-form')) {
   const fields = Object.fromEntries(new FormData(form));
+  const check = activeCheck();
+  if (check?.automated) {
+    return checkDetails({...check, steps: fields.steps, notes: fields.notes});
+  }
   return checkDetails({ ...fields, required: fields.required === 'on' });
 }
 
@@ -393,7 +411,7 @@ view.addEventListener('submit', async event => {
   const saved = await commit(state => {
     const check = activeCheck(activeReview(state));
     Object.assign(check, resultFromForm(event.target));
-  }, 'Result saved.');
+  }, activeCheck()?.automated ? 'Notes saved.' : 'Result saved.');
   if (saved) ($('detail-title') ?? $('filter')).focus();
 });
 
@@ -519,6 +537,31 @@ view.addEventListener('change', async event => {
   }
 });
 
+$('import-run').addEventListener('click', () => {
+  if (!workspace || saving || !canLeave()) return;
+  $('run-file').click();
+});
+
+$('run-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  let outcome;
+  const saved = await commit(async state => {
+    if (file.size > maxRunBytes) throw new Error('Choose a verification run smaller than 512 KiB.');
+    outcome = mergeRun(state, readRun(await file.text()));
+    if (state.selectedId !== outcome.workspace.selectedId) {
+      checkId = undefined;
+      filter = 'all';
+    }
+    return outcome.workspace;
+  });
+  if (saved) {
+    say(outcome.changed ? 'Verification results saved.' : 'This verification run is already saved.');
+    $('build-heading').focus();
+  }
+});
+
 $('import-packet').addEventListener('click', () => {
   if (!workspace || saving || !canLeave()) return;
   $('packet-file').click();
@@ -576,5 +619,6 @@ try {
     <p class="muted">Allow browser storage for this address, then reload Release Desk.</p></section>`;
   $('new-review').disabled = true;
   $('import-packet').disabled = true;
+  $('import-run').disabled = true;
   $('export-workspace').disabled = true;
 }

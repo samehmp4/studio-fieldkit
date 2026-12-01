@@ -2,6 +2,8 @@
 
 Orbit Workbench combines a browser arcade, a staff case queue, and a campaign dashboard in one offline demo. It shows the workflows behind the projects using fictional records and a fresh interface.
 
+[Download Orbit Workbench 1.0.0](https://github.com/samehmp4/orbit-workbench/releases/tag/v1.0.0)
+
 ## Run locally
 
 From the repository root, start a static server with Python 3.
@@ -31,3 +33,7 @@ Run the workflow tests with Node.js 20 or later.
 ```sh
 node --test test/*.test.mjs
 ```
+
+## Verify a build in Release Desk
+
+Use `release-checks.json` with [Release Desk](https://github.com/samehmp4/studio-fieldkit). The runner captures the existing workflow tests and browser module checks. Import its output to combine the automated results with a manual arcade playtest.

@@ -1,3 +1,5 @@
+import { readReceipt } from './verification.mjs';
+
 export const statusLabels = {
   pending: 'Not run',
   pass: 'Pass',
@@ -85,7 +87,9 @@ export function createCheck({ title, steps = '', required = true }, id = newId()
 export function createReview({ project, build, platform = '', template = 'empty', source = null }) {
   if (!Object.hasOwn(templates, template)) throw new Error('Choose a checklist template.');
   const checks = source
-    ? source.checks.map(check => createCheck(check, check.id))
+    ? source.checks.map(check => ({
+      ...createCheck(check, check.id), ...(check.automated ? {automated: true} : {}),
+    }))
     : templates[template].checks.map(([id, title, steps, required]) => createCheck({ title, steps, required }, id));
   return {
     id: newId(), ...reviewDetails({ project, build, platform }), createdAt: now(),
@@ -226,7 +230,12 @@ function readReview(review) {
     if (!check || typeof check.required !== 'boolean') throw new Error('A check has an invalid release-gate setting.');
     const evidence = readList(check.evidence, maxAttachments, 'A check can contain up to four attachments.').map(readEvidence);
     ensureUnique(evidence, 'evidence list');
-    return { id: identifier(check.id), ...checkDetails(check), evidence };
+    const automated = check.automated === true || check.verification !== undefined;
+    return {
+      id: identifier(check.id), ...checkDetails(check), evidence,
+      ...(automated ? {automated: true} : {}),
+      ...(check.verification !== undefined ? {verification: readReceipt(check.verification)} : {}),
+    };
   });
   ensureUnique(checks, 'checklist');
   return { id, ...reviewDetails(review), createdAt: review.createdAt, baseline, checks };
@@ -263,6 +272,45 @@ export function readPacket(text) {
   ensureUnique(reviews, 'review list');
   ensureCapacity({ reviews });
   return reviews;
+}
+
+function sameName(a, b) {
+  return a.toLocaleLowerCase('en-US') === b.toLocaleLowerCase('en-US');
+}
+
+export function mergeRun(workspace, run) {
+  const candidates = workspace.reviews.filter(item => sameName(item.project, run.project) && item.build === run.build);
+  const active = candidates.find(item => item.id === workspace.selectedId);
+  if (!active && candidates.length > 1) throw new Error('Select the matching build review, then import this run again.');
+  let review = active ?? candidates[0];
+  const created = !review;
+  if (created) review = createReview({project: run.project, build: run.build, platform: run.platform});
+  const known = new Map(review.checks.map(check => [check.id, check]));
+  const latest = Math.max(0, ...review.checks.map(check => check.verification?.capturedAt ?? 0));
+  if (run.capturedAt < latest) throw new Error('A newer run is saved in this review.');
+  let changed = false;
+  for (const {id, title, required, receipt} of run.checks) {
+    const key = 'verification-' + id;
+    const check = known.get(key);
+    if (check?.verification?.runId === run.id) continue;
+    if (check && !check.verification && !check.automated) {
+      throw new Error('A manual check conflicts with the automated check ' + title + '.');
+    }
+    known.set(key, {
+      ...(check ?? createCheck({title, required}, key)), title, required,
+      status: receipt.result, automated: true, verification: receipt,
+    });
+    changed = true;
+  }
+  if (known.size > maxChecks) throw new Error('This run would put more than 100 checks in the review.');
+  const next = {...review, checks: [...known.values()]};
+  return {
+    changed, created,
+    workspace: {
+      reviews: created ? [...workspace.reviews, next] : workspace.reviews.map(item => item.id === next.id ? next : item),
+      selectedId: next.id,
+    },
+  };
 }
 
 export function importReviews(workspace, imported) {
@@ -314,6 +362,13 @@ export function handoff(review, baseline) {
         lines.push('**Observed**', '');
         for (const note of check.notes.split('\n')) lines.push(`> ${markdown(note)}`);
         lines.push('');
+      }
+      if (check.verification) {
+        const receipt = check.verification;
+        lines.push(
+          `**Automated run** ${markdown(receipt.runId)} · ${new Date(receipt.capturedAt).toISOString()} · ${receipt.durationMs} ms`,
+          `**Runner outcome** ${statusLabels[receipt.result]} · ${markdown(receipt.reason)}`, '',
+        );
       }
       if (check.evidence.length) lines.push(`**Attachments in JSON packet** ${check.evidence.map(item => markdown(item.name)).join(', ')}`, '');
     }

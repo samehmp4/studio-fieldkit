@@ -1,0 +1,17 @@
+{
+  "project": "Sample · Harbor Sprint",
+  "platform": "Web / local",
+  "checks": [
+    {
+      "id": "arcade-smoke",
+      "title": "Arcade workflow tests",
+      "command": ["node", "--test", "smoke/check.mjs"]
+    },
+    {
+      "id": "module-syntax",
+      "title": "Browser module syntax",
+      "command": ["node", "--check", "smoke/check.mjs"],
+      "timeoutSeconds": 30
+    }
+  ]
+}
