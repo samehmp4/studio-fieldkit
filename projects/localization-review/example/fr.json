@@ -1,0 +1,8 @@
+{
+  "delivery": {
+    "title": "Livraison terminée",
+    "progress": "Colis : {count} sur {total}",
+    "reward": "Vous avez gagné des pièces",
+    "obsolete": "Ancien message"
+  }
+}

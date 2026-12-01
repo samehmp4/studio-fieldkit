@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "allowExtra": false,
+  "required": ["coins", "badge"],
+  "properties": {
+    "coins": { "type": "number" },
+    "routes": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" } } } },
+    "badge": { "type": "string" }
+  }
+}

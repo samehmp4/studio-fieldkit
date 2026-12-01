@@ -1,0 +1,11 @@
+{
+  "items": {
+    "copper": 80,
+    "glass": 15,
+    "prism": 5
+  },
+  "target": "prism",
+  "guarantee_at": 12,
+  "rolls": 20000,
+  "seed": 27
+}

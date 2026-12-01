@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera Keyframe Studio</title><link rel="stylesheet" href="style.css">
+<main><header><h1>Camera Keyframe Studio</h1><p>Plan a 2D camera move across a miniature harbor set.</p></header>
+<div class="layout"><section class="stage" aria-labelledby="stage-title"><h2 id="stage-title">Harbor stage</h2>
+<svg id="map" viewBox="0 0 600 300" role="img" aria-label="Overhead harbor set with shot path and camera framing rectangle">
+<defs><pattern id="water" width="34" height="28" patternUnits="userSpaceOnUse"><path d="M5 13q4 2 8 0t8 0" fill="none" stroke="#315b62" stroke-width="1.8"/></pattern>
+<pattern id="plank" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#b19672"/><path d="M0 0v12" stroke="#78634c" stroke-width="2"/></pattern></defs>
+<rect width="600" height="300" fill="#24454c"/><rect width="600" height="300" fill="url(#water)"/>
+<path d="M0 0h600v66l-77 5-38-24-85 40-94-10-50 18-75-24-89 18L0 67Z" fill="#6f8072"/>
+<g fill="url(#plank)" stroke="#504b40" stroke-width="2"><path d="M65 60h20v133h66v17H65Z"/><path d="M266 58h18v78h-18Z"/><path d="M458 48h20v102h39v16h-59Z"/></g>
+<g fill="#b67357" stroke="#58483c" stroke-width="3"><path d="m98 22 38-8 8 35-38 8z"/><path d="m306 19 45 3-3 35-45-3z"/><path d="m401 15 32 1-1 27-32-1z"/></g>
+<g fill="#d0bd88" stroke="#584e42" stroke-width="2"><path d="M154 222q16-13 31-5-7 14-31 5z"/><path d="M430 133q-2-24 10-31 8 20-10 31z"/></g>
+<polyline id="path" fill="none" stroke="#ffdc87" stroke-width="2" stroke-dasharray="5 6"/><g id="points"></g>
+<rect id="framing" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-width="2.5"/></svg>
+<div class="transport"><button id="play">Play</button><label for="time">Scrub</label><input id="time" type="range" min="0" step=".01"><output id="clock" for="time"></output></div>
+<p id="readout"></p></section>
+<section class="editor"><h2>Keyframe editor</h2><label for="pick">Selected keyframe</label><select id="pick"></select>
+<form id="fields"><div class="pair"><label>Time (s)<input name="t" type="number" step="any" min="0" max="600" required></label><label>Zoom<input name="zoom" type="number" step="any" min=".5" max="4" required></label><label>X position<input name="x" type="number" step="any" min="0" max="600" required></label><label>Y position<input name="y" type="number" step="any" min="0" max="300" required></label></div>
+<label>Outgoing easing<select name="ease"><option value="smooth">Smooth</option><option value="linear">Linear</option><option value="hold">Hold</option></select></label><button class="primary">Apply keyframe</button></form>
+<div class="actions"><button id="add">Append</button><button id="remove">Remove</button><button id="export">Export JSON</button></div><p role="status" id="message"></p></section></div></main><script type="module" src="./studio.mjs"></script></html>

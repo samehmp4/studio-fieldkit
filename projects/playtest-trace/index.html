@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playtest Trace · Input recorder</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><b aria-hidden="true">⌁</b> TRACE LAB</div><span>LOCAL INSTRUMENTS</span></header>
+<main><p class="kicker">GAME QA / INPUT RECORDER</p><h1>Playtest Trace<span>.</span></h1><p class="intro">Capture a control sequence and export its timing for your next bug report.</p>
+<section class="bench"><div class="panel"><div class="bar"><h2>Test surface</h2><strong id="state" role="status">Ready</strong></div>
+<div id="pad" tabindex="0" role="application" aria-label="Input test surface. Use arrow keys, Space, or tap while recording. Escape to stop."><div class="axis"></div><i id="marker"></i><small>INPUT FIELD</small></div>
+<p class="hint">Use arrow keys, Space, or tap the field. Leaving the field stops recording.</p><div class="actions"><button id="record">Start recording</button><button id="sample">Load sample</button></div></div>
+<div class="panel log"><div class="bar"><h2>Event timeline</h2><span id="count">0 events</span></div><div id="timeline" tabindex="0" aria-label="Recorded events"></div><div class="actions"><button id="save" disabled>Export JSON ↓</button></div></div></section>
+<footer>Playtest Trace <span>Offline input diagnostics</span></footer></main><script src="app.js"></script></html>

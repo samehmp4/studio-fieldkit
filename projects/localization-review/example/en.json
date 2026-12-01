@@ -1,0 +1,8 @@
+{
+  "delivery": {
+    "title": "Delivery complete",
+    "progress": "{count} of {total} parcels",
+    "reward": "You earned {coins} coins",
+    "retry": "Retry"
+  }
+}

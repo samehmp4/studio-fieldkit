@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "allowExtra": false,
+  "required": ["coins"],
+  "properties": {
+    "coins": { "type": "integer" },
+    "routes": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "objects": [
+    { "zone": "Sorting floor", "count": 32, "triangles": 1600, "textureBytes": 32000 },
+    { "zone": "Loading bay", "count": 12, "triangles": 800, "lights": 1 },
+    { "zone": "Crew lobby", "count": 9, "triangles": 500, "lights": 1 }
+  ],
+  "profiles": [
+    { "name": "Low-end phone", "limits": { "instances": 65, "triangles": 54000, "lights": 16 } },
+    { "name": "Desktop", "limits": { "triangles": 120000, "textureBytes": 2000000 } }
+  ]
+}

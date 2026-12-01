@@ -1,0 +1,18 @@
+{
+  "release": "Glass Garden RC2",
+  "changes": [
+    {
+      "id": "GG-1",
+      "status": "shipped",
+      "summary": "Adjusted lantern pickup cues",
+      "owner": "Juniper"
+    },
+    {
+      "id": "GG-2",
+      "status": "blocked",
+      "summary": "Bridge reset needs a second pass",
+      "owner": "Fern",
+      "next": "Retest from the south checkpoint"
+    }
+  ]
+}

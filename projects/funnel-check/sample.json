@@ -1,0 +1,24 @@
+{
+  "steps": [
+    "spawn",
+    "find_gate",
+    "exit"
+  ],
+  "events": [
+    {
+      "session": "s1",
+      "ms": 420,
+      "name": "find_gate"
+    },
+    {
+      "session": "s1",
+      "ms": 0,
+      "name": "spawn"
+    },
+    {
+      "session": "s2",
+      "ms": 0,
+      "name": "spawn"
+    }
+  ]
+}

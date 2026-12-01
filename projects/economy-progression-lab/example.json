@@ -1,0 +1,17 @@
+{
+  "starting_balance": 10,
+  "income_per_session": 5,
+  "sessions": 12,
+  "upgrades": [
+    {
+      "name": "Garden cart",
+      "cost": 20,
+      "income_bonus": 4
+    },
+    {
+      "name": "Rain barrel",
+      "cost": 35,
+      "income_bonus": 3
+    }
+  ]
+}

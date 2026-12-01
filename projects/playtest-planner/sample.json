@@ -1,0 +1,23 @@
+{
+  "budget": 30,
+  "cases": [
+    {
+      "id": "Lift controls",
+      "minutes": 18,
+      "impact": 5,
+      "likelihood": 4
+    },
+    {
+      "id": "Bridge reset",
+      "minutes": 15,
+      "impact": 4,
+      "likelihood": 4
+    },
+    {
+      "id": "Lantern pickup",
+      "minutes": 15,
+      "impact": 4,
+      "likelihood": 3
+    }
+  ]
+}

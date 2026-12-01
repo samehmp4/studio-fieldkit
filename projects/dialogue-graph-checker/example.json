@@ -1,0 +1,14 @@
+{
+  "entry": "arrival",
+  "nodes": {
+    "arrival": {
+      "Ask about the ferry": "schedule",
+      "Depart": "farewell"
+    },
+    "schedule": {
+      "Ask again": "schedule",
+      "Thank the pilot": "farewell"
+    },
+    "farewell": {}
+  }
+}

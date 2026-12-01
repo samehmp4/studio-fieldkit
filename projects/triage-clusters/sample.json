@@ -1,0 +1,20 @@
+{
+  "threshold": 0.5,
+  "reports": [
+    {
+      "id": "T1",
+      "area": "garage",
+      "title": "Garage door sticks after reset"
+    },
+    {
+      "id": "T2",
+      "area": "garage",
+      "title": "Garage door sticks on reset"
+    },
+    {
+      "id": "T3",
+      "area": "garden",
+      "title": "Garage door sticks after reset"
+    }
+  ]
+}

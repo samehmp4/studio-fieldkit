@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+      "id": "signoff",
+      "needs": [
+        "check-save",
+        "check-render"
+      ]
+    },
+    {
+      "id": "check-render",
+      "needs": [
+        "package"
+      ]
+    },
+    {
+      "id": "package"
+    },
+    {
+      "id": "check-save",
+      "needs": [
+        "package"
+      ]
+    }
+  ]
+}

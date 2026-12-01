@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Orbit Workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./workbench.mjs"></script>
+  <script type="module" src="./arcade.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span>Orbit Workbench</span></div>
+    <p class="environment"><span aria-hidden="true"></span> Local demo</p>
+  </header>
+  <div class="shell">
+    <nav aria-label="Workbench">
+      <a href="#arcade" aria-current="page">Arcade</a>
+      <a href="#staff">Staff queue</a>
+      <a href="#marketing">Marketing</a>
+    </nav>
+    <main id="content" tabindex="-1">
+      <section id="arcade" aria-labelledby="arcade-heading">
+        <div class="intro">
+          <h1 id="arcade-heading">Arcade</h1>
+          <p>Play a browser maze with keyboard or touch controls.</p>
+        </div>
+        <article class="arcade-card panel">
+          <div class="arcade-copy">
+            <h2>Relay Run</h2>
+            <p>Collect each beacon and find the exit. Clear three rooms, or see how far you can get in endless mode.</p>
+            <button class="primary" type="button" data-game>Play Relay Run</button>
+          </div>
+          <div class="arcade-feature" hidden aria-hidden="true">
+            <div id="room-preview" class="board preview"></div>
+          </div>
+        </article>
+      </section>
+      <section id="staff" aria-labelledby="staff-heading" hidden>
+        <div class="intro">
+          <h1 id="staff-heading">Staff queue</h1>
+          <p>Claim a sample case, request a second review, and follow the activity history.</p>
+        </div>
+        <div class="columns">
+          <section class="panel" aria-labelledby="cases-heading">
+            <h2 id="cases-heading">Cases</h2>
+            <ul class="records" id="case-list"></ul>
+          </section>
+          <section class="panel detail" id="case-detail" aria-labelledby="case-heading"></section>
+        </div>
+      </section>
+      <section id="marketing" aria-labelledby="marketing-heading" hidden>
+        <div class="intro">
+          <h1 id="marketing-heading">Marketing</h1>
+          <p>Move sample content from draft to publication and log campaign results.</p>
+        </div>
+        <section class="panel campaign" aria-labelledby="campaign-heading">
+          <div>
+            <h2 id="campaign-heading">Spring Playtest</h2>
+            <label for="campaign-progress">Campaign impressions</label>
+          </div>
+          <div class="progress-wrap">
+            <output id="campaign-total" for="campaign-progress"></output>
+            <progress id="campaign-progress" max="10000" value="0"></progress>
+          </div>
+        </section>
+        <div class="columns">
+          <section class="panel" aria-labelledby="posts-heading">
+            <h2 id="posts-heading">Content</h2>
+            <ul class="records" id="post-list"></ul>
+          </section>
+          <section class="panel detail" id="post-detail" aria-labelledby="post-heading"></section>
+        </div>
+      </section>
+      <p id="announcement" class="visually-hidden" role="status"></p>
+    </main>
+  </div>
+  <dialog id="game" aria-labelledby="game-heading">
+    <header class="game-header">
+      <h2 id="game-heading">Relay Run</h2>
+      <button type="button" class="close">Close</button>
+    </header>
+    <div class="game-controls">
+      <label for="room-mode">Mode</label>
+      <select id="room-mode">
+        <option value="short">Three rooms</option>
+        <option value="endless">Endless</option>
+      </select>
+      <span id="level"></span>
+      <span id="moves"></span>
+    </div>
+    <div class="board" role="img" aria-label="Maze"></div>
+    <p id="status" role="status"></p>
+    <div class="game-footer">
+      <div class="dpad" aria-label="Move">
+        <button type="button" data-dir="up" aria-label="Move up">↑</button>
+        <button type="button" data-dir="left" aria-label="Move left">←</button>
+        <button type="button" data-dir="down" aria-label="Move down">↓</button>
+        <button type="button" data-dir="right" aria-label="Move right">→</button>
+      </div>
+      <button type="button" id="restart">Restart room</button>
+      <button type="button" class="primary" id="next" hidden>Next room</button>
+    </div>
+  </dialog>
+</body>
+</html>

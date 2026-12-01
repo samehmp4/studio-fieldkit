@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./replay.mjs"></script>
+  <title>Trace Replay</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Trace Replay</h1><p>Replay the inputs recorded during a playtest.</p></div>
+      <label class="file">Open trace JSON <input id="file" type="file" accept=".json,application/json"></label>
+    </header>
+    <p id="message" class="message" role="status">Sample touch session loaded.</p>
+    <div class="layout">
+      <section class="stage" aria-labelledby="field-heading">
+        <h2 id="field-heading">Input field</h2>
+        <canvas id="field" width="900" height="520" aria-hidden="true"></canvas>
+        <p id="position">No pointer contact yet.</p>
+        <div class="controls">
+          <button type="button" id="play">Play</button>
+          <button type="button" id="restart">Start over</button>
+          <label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+        <label class="slider">Playback time <output id="time" for="seek"></output><input id="seek" type="range" min="0" max="5000" value="0" step="1"></label>
+        <ul id="held" aria-label="Held keys"></ul>
+      </section>
+      <section class="log" aria-labelledby="events-heading">
+        <h2 id="events-heading">Events</h2>
+        <p id="count"></p>
+        <ol id="events"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

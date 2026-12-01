@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#101e2b">
+  <title>Release Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to review</a>
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="workspace-title">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <div><div class="brand-name">Release Desk</div><span class="local-label">Local workspace</span></div>
+      </div>
+      <div class="sidebar-header">
+        <h2 id="workspace-title">Reviews</h2>
+        <button type="button" id="new-review" class="new-review"><span aria-hidden="true">+</span> New</button>
+      </div>
+      <ul class="review-list" id="review-list"></ul>
+      <div class="sidebar-footer">
+        <button type="button" id="import-packet">Import packet</button>
+        <button type="button" id="export-workspace">Back up workspace</button>
+        <input id="packet-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+
+    <main id="content" tabindex="-1">
+      <p id="workspace-message" role="status" class="notification" hidden></p>
+      <div id="view"><p class="loading">Opening workspace…</p></div>
+    </main>
+  </div>
+
+  <dialog id="review-dialog" aria-labelledby="review-dialog-title">
+    <form id="review-form">
+      <header><h2 id="review-dialog-title">New review</h2></header>
+      <label for="project">Project</label>
+      <input id="project" name="project" maxlength="72" required>
+      <label for="build">Build</label>
+      <input id="build" name="build" maxlength="64" required placeholder="Build 18 or 0.4.0">
+      <label for="platform">Environment <span class="muted">(optional)</span></label>
+      <input id="platform" name="platform" maxlength="72" placeholder="Roblox Studio, browser, device">
+      <div class="template-field" id="template-field">
+        <label for="template">Checklist template</label>
+        <select id="template" name="template"></select>
+      </div>
+      <p class="form-error" role="alert" id="review-error" hidden></p>
+      <footer>
+        <button type="button" id="remove-review" class="danger" hidden>Remove review</button>
+        <button type="button" data-close="review-dialog">Cancel</button>
+        <button type="submit" class="primary" id="review-submit">Create review</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="check-dialog" aria-labelledby="check-dialog-title">
+    <form id="new-check-form">
+      <header><h2 id="check-dialog-title">Add check</h2></header>
+      <label for="new-check-title">Check name</label>
+      <input id="new-check-title" name="title" maxlength="100" required>
+      <label for="new-check-steps">Expected result</label>
+      <textarea id="new-check-steps" name="steps" rows="3" maxlength="3000"></textarea>
+      <label class="checkbox"><input type="checkbox" name="required" checked> Required for the release gate</label>
+      <p class="form-error" role="alert" id="check-error" hidden></p>
+      <footer>
+        <button type="button" data-close="check-dialog">Cancel</button>
+        <button type="submit" class="primary">Add check</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog" aria-labelledby="image-title">
+    <header>
+      <h2 id="image-title">Screenshot</h2>
+      <button type="button" data-close="image-dialog">Close</button>
+    </header>
+    <img id="image-preview" alt="">
+  </dialog>
+</body>
+</html>
