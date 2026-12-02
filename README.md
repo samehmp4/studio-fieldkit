@@ -47,3 +47,7 @@ The runner can run on a developer's machine or in a CI job. The browser workspac
 [Orbit Workbench](projects/orbit-workbench/) is the working project used in the quickstart. [Playtest Trace](projects/playtest-trace/) captures input timing for a bug report, and [Trace Replay](projects/trace-replay/) plays those files back. The [catalog](CATALOG.md) indexes the rest of the collection by project.
 
 [Build and verify a release](RELEASING.md)
+
+## License
+
+[MIT](LICENSE)

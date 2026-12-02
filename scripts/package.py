@@ -17,7 +17,7 @@ def selected_files(directory):
             continue
         if file.is_symlink():
             raise ValueError("Unexpected symlink: " + str(file.relative_to(directory)))
-        if file.is_file() and file.suffix in SOURCE_FILES:
+        if file.is_file() and (file.name == "LICENSE" or file.suffix in SOURCE_FILES):
             yield file
 
 
@@ -28,6 +28,9 @@ def write_archive(output, directory, slug, version):
         for file in selected_files(directory):
             entry = name + "/" + file.relative_to(directory).as_posix()
             archive.writestr(ZipInfo(entry, (2020, 1, 1, 0, 0, 0)), file.read_bytes(), compress_type=ZIP_DEFLATED)
+        if not (directory / "LICENSE").is_file():
+            entry = ZipInfo(name + "/LICENSE", (2020, 1, 1, 0, 0, 0))
+            archive.writestr(entry, (ROOT / "LICENSE").read_bytes(), compress_type=ZIP_DEFLATED)
         archive.writestr(ZipInfo(name + "/VERSION.txt", (2020, 1, 1, 0, 0, 0)), version + "\n")
     with ZipFile(filename) as archive:
         if archive.testzip() or not archive.namelist():

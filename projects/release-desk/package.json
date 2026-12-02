@@ -12,5 +12,5 @@
     "url": "git+https://github.com/samehmp4/studio-fieldkit.git",
     "directory": "projects/release-desk"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

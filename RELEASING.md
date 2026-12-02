@@ -24,6 +24,6 @@ shasum -a 256 *.zip *.tgz > SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-The packager includes the full collection and standalone source ZIPs for Orbit Workbench, Release Desk, and Playtest Trace. Open a fresh extraction to check the instructions and the application startup command. The tarball is a local install option. Check that its version matches `package.json`, then open a fresh installation using `release-desk serve`.
+The packager includes the full collection and standalone source ZIPs for Orbit Workbench, Release Desk, and Playtest Trace. Open a fresh extraction to check the instructions and the application startup command. Each ZIP and the local-install tarball include the MIT license. Check that its version matches `package.json`, then open a fresh installation using `release-desk serve`.
 
 Publish a GitHub release from the commit that matches the archives. Link the changelog in the release notes and attach the downloads with their checksums.

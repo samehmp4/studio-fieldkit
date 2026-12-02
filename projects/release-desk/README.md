@@ -35,3 +35,7 @@ Command output goes to the terminal. A verification file contains the project an
 ```sh
 node --test
 ```
+
+## License
+
+[MIT](LICENSE)
